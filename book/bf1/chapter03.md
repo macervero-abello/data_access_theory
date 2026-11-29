@@ -108,3 +108,25 @@ isard@debian:~$ docker start postgresql_container_name      #Comanda per iniciar
 ```
 
 #### Creació de la base de dades `cars` i execució dels *scripts* SQL
+
+En cas que la base de dades encara no estigui creada, cal connectar-se a l'Isard mitjançant la comanda `ssh` i seguir les instruccions mostrades a continuació: 
+```bash
+isard@debian:~$ docker exec -it --user postgresql postgresql_container_name bash    #Comanda per accedir al terminal del contenidor docker amb l'usuari postgres
+postgres@8b604b522830:/$ psql                                                       #Accés a la base de dades postgres (la base de dades per defecte)
+postgres=# CREATE DATABASE cars;                                                    #Creació de la BD cars
+```
+
+Un cop creada la base de dades, s'han de copiar els *scripts* SQL a l'Isard, mitjançant la comanda `scp`, i executar-los dins de la base de dades, seguint les instruccions següents:
+```bash
+macervero@debian:~$ scp cars_db.sql isard@IP_ISARD:cars_db.sql                                          #Traspàs de fitxers a l'isard
+macervero@debian:~$ scp car_inserts.sql isard@IP_ISARD:car_inserts.sql
+
+macervero@local$ ssh isard@IP_ISARD                                                                     #Connexió al terminal de l'isard
+
+isard@debian:~$ docker exec -i postgresql_container_name psql -d cars -U postgres < cars_db.sql         #Execució de l'script SQL dins de la base de dades cars del contenidor Docker
+isard@debian:~$ docker exec -i postgresql_container_name psql -d cars -U postgres < car_inserts.sql
+
+isard@debian:~$ docker exec -it --user postgresql postgresql_container_name bash    #Comanda per accedir al terminal del contenidor docker amb l'usuari postgres
+postgres@8b604b522830:/$ psql -d cars                                               #Accés a la base de dades cars
+cars=# SELECT * FROM car;                                                           #Comprovació de què la base de dades ha estat ben creada i configurada
+```
