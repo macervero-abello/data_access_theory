@@ -202,3 +202,7 @@ En el moment d'executar una comanda SQL des d'una aplicació Java (o qualsevol a
         <figcaption><p>Classes que participen en l'execució d'una sentència SQL contra la base de dades</p></figcaption>
     </figure>
 </div>
+
+Tal com s'ha vist en l'apartat anterior, la classe `DriverManager` permet crear un objecte de tipus `Connection`. A partir d'aquí, segons que calgui executar, es pot escollir crear un objecte d'`Statement` o `PreparedStatement`. La diferència entre totes dues classes és, precisament, la seguretat que ofereixen.
+
+La classe `Statement` executa la comanda `SQL` indicada directament, sense fer-li cap procés de neteja per evitar problemes de `hacking`. En canvi, la classe `PreparedStatement`, abans d'executar qualsevol comanda `SQL` fa un tractament de neteja per assegurar-se que qualsevol intent de `hacking` queda neutralitzat.
